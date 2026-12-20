@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="briefing">
+<title>양천고 고1 맞춤형 4단계 진학 방향 진단기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing Style Palette */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --border-muted: #c8c4b8;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --secondary-container: #e3eff3;
+  --on-secondary-container: #143542;
+  --tertiary: #785008;
+  --tertiary-container: #f5e6c4;
+  --error: #b42318;
+  --on-error: #ffffff;
+  --error-container: #fdecea;
+
+  /* Data series */
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Semantic tokens */
+  --positive: #2b6e52;
+  --positive-container: #e4f2eb;
+  --warning: #9a5204;
+  --warning-container: #fef3d6;
+  --focus: #1f4e5f;
+
+  /* Fonts */
+  --font-headline: 'Noto Serif KR', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans KR', monospace;
+
+  /* Shape */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+  --badge-radius: 2px;
+
+  /* Style effects */
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* Type Scale (Focused Tool) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.page-shell * { min-width: 0; }
+
+/* Dossier Header */
+.dossier-header {
+  display: grid;
+  gap: var(--space-md);
+}
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0;
+}
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.standfirst {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--secondary);
+  max-width: 68ch;
+  line-height: 1.45;
+}
+
+/* Preset Toolbar */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-bottom: var(--card-border);
+  padding: var(--space-sm) var(--space-md);
+}
+.preset-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-right: var(--space-xs);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover { background: var(--secondary); }
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--border-muted);
+}
+.btn-secondary:hover { background: var(--surface-container-high); }
+.btn-preset {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.8125rem;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--border-muted);
+}
+.btn-preset:hover {
+  background: var(--surface-container-high);
+}
+.btn-preset.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+.btn-danger-arm {
+  background: var(--error-container);
+  color: var(--error);
+  border-color: var(--error);
+}
+
+/* Top Live Verdict Strip (Lead with the Answer) */
+.verdict-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.verdict-hero {
+  border-left: 4px solid var(--secondary);
+}
+.verdict-hero.status-warning {
+  border-left-color: var(--error);
+}
+.verdict-hero.status-positive {
+  border-left-color: var(--positive);
+}
+.card-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.verdict-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+.verdict-sub {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+.metric-value {
+  font-family: var(--font-headline);
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.2;
+  color: var(--on-surface);
+}
+.metric-sub {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+/* Status Badges */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-sm);
+  border-radius: var(--badge-radius);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.tag-gold { background: var(--primary-container); color: var(--on-primary-container); }
+.tag-petrol { background: var(--secondary-container); color: var(--on-secondary-container); }
+.tag-positive { background: var(--positive-container); color: var(--positive); }
+.tag-warning { background: var(--warning-container); color: var(--warning); }
+.tag-error { background: var(--error-container); color: var(--error); }
+
+/* Step Progress Strip */
+.step-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.step-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 52px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.step-nav-btn:hover {
+  background: var(--surface-container);
+}
+.step-nav-btn.is-current {
+  border-color: var(--secondary);
+  box-shadow: inset 0 -3px 0 var(--secondary);
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  flex-shrink: 0;
+}
+.step-nav-btn.is-current .index-num {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.step-nav-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--on-surface);
+}
+
+/* Main Workspace Grid */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.steps-column {
+  display: grid;
+  gap: var(--space-lg);
+}
+.results-column {
+  display: grid;
+  gap: var(--space-lg);
+  position: sticky;
+  top: var(--space-md);
+}
+
+/* Step Section Cards */
+.step-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.step-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+}
+.step-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.step-header h2 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.step-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+}
+
+/* Form Controls */
+.field-group {
+  display: grid;
+  gap: var(--space-sm);
+}
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  display: block;
+}
+.field-hint {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.choice-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.choice-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.choice-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.radio-card, .chip-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.radio-card:hover, .chip-btn:hover {
+  background: var(--surface-container);
+}
+.radio-card.is-selected, .chip-btn.is-selected {
+  background: var(--secondary-container);
+  border-color: var(--secondary);
+  box-shadow: inset 0 0 0 1px var(--secondary);
+  color: var(--on-secondary-container);
+}
+.radio-card strong {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.radio-card span {
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+  line-height: 1.35;
+}
+.radio-card.is-selected span {
+  color: var(--on-secondary-container);
+}
+
+/* Mock & GPA Inputs Grid */
+.score-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-sm);
+  align-items: end;
+}
+.input-cell {
+  display: grid;
+  gap: var(--space-xs);
+}
+.input-cell label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+select, input[type="number"] {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container-low);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--rounded);
+  font-variant-numeric: tabular-nums;
+}
+select {
+  padding-right: var(--space-lg);
+}
+select:focus-visible, input[type="number"]:focus-visible {
+  border-color: var(--secondary);
+}
+
+/* Self-check questions */
+.question-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.question-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+}
+.question-text {
+  flex: 1 1 260px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.seg-group {
+  display: inline-flex;
+  gap: var(--space-sm);
+}
+.seg-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-muted);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg-btn:hover { background: var(--surface-container); }
+.seg-btn.is-selected {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Dual Slider / Number Box for Step 2 */
+.gpa-sim-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.gpa-sim-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: var(--space-md);
+  align-items: center;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--secondary);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* 5-tier Spectrum Visual */
+.spectrum-wrap {
+  display: grid;
+  gap: var(--space-xs);
+}
+.spectrum-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Callout Box */
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.aside-box.is-warning {
+  background: var(--warning-container);
+  border-top-color: var(--warning);
+}
+.aside-box.is-error {
+  background: var(--error-container);
+  border-top-color: var(--error);
+}
+.aside-box.is-positive {
+  background: var(--positive-container);
+  border-top-color: var(--positive);
+}
+.aside-box-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.aside-box p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* Multi-select chips */
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.chip-btn {
+  flex: 1 1 160px;
+}
+
+/* Chart Container */
+.chart-box {
+  position: relative;
+  min-height: 240px;
+  height: 240px;
+  width: 100%;
+}
+
+/* Target University Matrix Table */
+.dossier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.dossier-table th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  padding: var(--space-sm) var(--space-xs);
+  border-bottom: var(--section-rule);
+}
+.dossier-table td {
+  padding: var(--space-sm) var(--space-xs);
+  border-bottom: var(--card-border);
+  vertical-align: top;
+}
+.dossier-table td.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Recommendation Rank List */
+.rank-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.rank-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: start;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+}
+.rank-item.is-top {
+  background: var(--surface-container-low);
+  border-color: var(--secondary);
+  border-left: 4px solid var(--secondary);
+}
+.rank-score {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+
+/* Strategy Cards & Checklist */
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.strategy-item {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+.strategy-item h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+.strategy-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--on-surface);
+  line-height: 1.5;
+}
+
+.checklist-box {
+  display: grid;
+  gap: var(--space-sm);
+}
+.checklist-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container-high);
+  border-radius: var(--badge-radius);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--positive);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  cursor: pointer;
+}
+.check-row:hover { background: var(--surface-container); }
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--positive);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.check-row.is-done span {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+
+/* Source Footer */
+.source-footer {
+  border-top: var(--section-rule);
+  padding-top: var(--space-md);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.inline-feedback {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--positive);
+  min-height: 1.2em;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .verdict-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .results-column {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md) var(--space-sm);
+  }
+  .verdict-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choice-grid-3, .choice-grid-4, .choice-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gpa-sim-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- Dossier Header -->
+  <header class="dossier-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">DIAGNOSIS BRIEFING</span>
+        <span class="dossier-meta">양천고 1학년 진학 지도 · 내신 5등급제(2028 대입개편) 기준</span>
+      </div>
+      <div class="header-actions">
+        <span id="save-status" class="inline-feedback" aria-live="polite"></span>
+        <button type="button" class="btn btn-secondary" onclick="exportReport()">리포트 저장 (.txt)</button>
+        <button type="button" id="reset-btn" class="btn btn-secondary" onclick="handleReset(this)">입력 초기화</button>
+      </div>
+    </div>
+
+    <div class="title-block">
+      <h1>양천고 고1 4단계 진학 방향 진단기</h1>
+      <p class="standfirst">내신 5등급제 성적, 모의고사 등급, 자신 있는 과목과 개인 강점을 직접 입력해 ‘진짜 정시형 vs 도피형’을 점검하고 나만의 대입 전형·목표 대학군·고1 전략을 확인하세요.</p>
+    </div>
+
+    <!-- Reference Student Presets -->
+    <div class="preset-bar" role="region" aria-label="예시 학생 프로필 불러오기">
+      <span class="preset-label">유형별 예시 바로 보기:</span>
+      <button type="button" class="btn btn-preset is-active" data-preset="balanced" onclick="applyPreset('balanced')">예시 1 · 균형형 상위권 (내신 1.6 / 모평 2.0)</button>
+      <button type="button" class="btn btn-preset" data-preset="trueJeongsi" onclick="applyPreset('trueJeongsi')">예시 2 · 진짜 정시형 (내신 3.0 / 모평 1.5)</button>
+      <button type="button" class="btn btn-preset" data-preset="escapeJeongsi" onclick="applyPreset('escapeJeongsi')">예시 3 · 도피형 정시 주의 (내신 3.4 / 모평 4.3)</button>
+      <button type="button" class="btn btn-preset" data-preset="hakjong" onclick="applyPreset('hakjong')">예시 4 · 탐구·세특 강점형 (내신 2.2 / 모평 2.5)</button>
+    </div>
+  </header>
+
+  <!-- Lead with the Result: Live Top Verdict Strip -->
+  <section class="verdict-strip" aria-label="실시간 진학 진단 요약">
+    <div id="verdict-hero-card" class="figure-card verdict-hero">
+      <div class="card-kicker">
+        <span>종합 진학 방향 판정</span>
+        <span id="verdict-badge" class="status-tag tag-gold">판정 중</span>
+      </div>
+      <h2 id="verdict-headline" class="verdict-title">—</h2>
+      <p id="verdict-summary" class="verdict-sub">성적과 강점을 입력하면 실시간 판정이 표시됩니다.</p>
+    </div>
+
+    <div class="figure-card">
+      <div class="card-kicker">
+        <span>내신 5등급제 위치</span>
+        <span id="gpa-tier-badge" class="status-tag tag-petrol">—</span>
+      </div>
+      <div id="gpa-metric-value" class="metric-value">—</div>
+      <div id="gpa-metric-sub" class="metric-sub">—</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="card-kicker">
+        <span>모의고사 &amp; 정시 유형</span>
+        <span id="jeongsi-type-badge" class="status-tag tag-petrol">—</span>
+      </div>
+      <div id="mock-metric-value" class="metric-value">—</div>
+      <div id="mock-metric-sub" class="metric-sub">—</div>
+    </div>
+
+    <div class="figure-card">
+      <div class="card-kicker">
+        <span>1순위 추천 전형 &amp; 목표군</span>
+        <span id="track-badge" class="status-tag tag-positive">—</span>
+      </div>
+      <div id="top-track-value" class="metric-value">—</div>
+      <div id="top-tier-sub" class="metric-sub">—</div>
+    </div>
+  </section>
+
+  <!-- 4-Step Jump Navigator -->
+  <nav class="step-nav" aria-label="4단계 알고리즘 이동">
+    <button type="button" class="step-nav-btn is-current" onclick="focusStep(1)">
+      <span class="index-num">01</span>
+      <span class="step-nav-text">수시·정시 의향 &amp; 도피형 점검</span>
+    </button>
+    <button type="button" class="step-nav-btn" onclick="focusStep(2)">
+      <span class="index-num">02</span>
+      <span class="step-nav-text">내신 5등급제 구간 확인</span>
+    </button>
+    <button type="button" class="step-nav-btn" onclick="focusStep(3)">
+      <span class="index-num">03</span>
+      <span class="step-nav-text">강점 기반 4대 전형 추천</span>
+    </button>
+    <button type="button" class="step-nav-btn" onclick="focusStep(4)">
+      <span class="index-num">04</span>
+      <span class="step-nav-text">고1 시기 점검 전략</span>
+    </button>
+  </nav>
+
+  <!-- Main 2-Column Interactive Workspace -->
+  <main class="workspace-grid">
+
+    <!-- Left Column: 4 Interactive Steps -->
+    <div class="steps-column">
+
+      <!-- STEP 01 -->
+      <section id="step-1" class="step-card">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="index-num">STEP 01</span>
+            <h2>수시·정시 기본 의향 및 ‘진짜 정시형 vs 도피형’ 점검</h2>
+          </div>
+          <span id="step1-status" class="status-tag tag-petrol">점검 완료</span>
+        </div>
+        <p class="step-desc">현재 마음속 진학 방향과 실제 모의고사(학력평가) 성적, 학습 성향을 비교해 내신 회피성 정시인지 진짜 수능 강점형인지 진단합니다.</p>
+
+        <div class="field-group">
+          <span class="field-label">1-1. 현재 본인의 기본 진학 의향</span>
+          <div class="choice-grid-3" role="radiogroup" aria-label="기본 진학 의향">
+            <button type="button" class="radio-card" data-intent="susi" onclick="setIntent('susi')">
+              <strong>수시 중심 희망</strong>
+              <span>내신·학생부 관리가 우선</span>
+            </button>
+            <button type="button" class="radio-card" data-intent="both" onclick="setIntent('both')">
+              <strong>수시 + 정시 병행</strong>
+              <span>고1 시기 균형 유지 전략</span>
+            </button>
+            <button type="button" class="radio-card" data-intent="jeongsi" onclick="setIntent('jeongsi')">
+              <strong>정시 중심 희망</strong>
+              <span>수능 위주 전형 집중 고려</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">1-2. 최근 고1 전국연합학력평가(모의고사) 등급 입력 (1~9등급)</span>
+          <p class="field-hint">모의고사 성적표는 기존 9등급제로 표기됩니다. 국어·수학·탐구 평균과 영어 등급을 기준으로 정시 경쟁력을 계산합니다.</p>
+          <div class="score-inputs-grid">
+            <div class="input-cell">
+              <label for="mock-kor">국어 등급</label>
+              <select id="mock-kor" onchange="updateMockScore('kor', this.value)"></select>
+            </div>
+            <div class="input-cell">
+              <label for="mock-math">수학 등급</label>
+              <select id="mock-math" onchange="updateMockScore('math', this.value)"></select>
+            </div>
+            <div class="input-cell">
+              <label for="mock-eng">영어 (절대평가)</label>
+              <select id="mock-eng" onchange="updateMockScore('eng', this.value)"></select>
+            </div>
+            <div class="input-cell">
+              <label for="mock-tam">통합사회·과학 평균</label>
+              <select id="mock-tam" onchange="updateMockScore('tam', this.value)"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">1-3. 진짜 정시형 vs 도피형 성향 점검 (4문항)</span>
+          <div id="jeongsi-questions" class="question-list"></div>
+        </div>
+
+        <div id="step1-diagnosis-box" class="aside-box">
+          <h3 id="step1-diag-title" class="aside-box-title">—</h3>
+          <p id="step1-diag-body">—</p>
+        </div>
+      </section>
+
+      <!-- STEP 02 -->
+      <section id="step-2" class="step-card">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="index-num">STEP 02</span>
+            <h2>내신 5등급제 구간 확인 및 변별력 점검</h2>
+          </div>
+          <span id="step2-status" class="status-tag tag-petrol">—</span>
+        </div>
+        <p class="step-desc">양천고 고1 내신은 5등급제(1등급 10% · 2등급 누적 34% · 3등급 누적 66%)로 산출됩니다. 과목별 등급을 입력하거나 시뮬레이션 슬라이더로 성적 변화 효과를 확인해 보세요.</p>
+
+        <div class="field-group">
+          <span class="field-label">2-1. 주요 5개 교과 5등급제 성적 입력 (1~5등급)</span>
+          <div class="score-inputs-grid">
+            <div class="input-cell">
+              <label for="gpa-kor">국어</label>
+              <select id="gpa-kor" onchange="updateGpaSubject('kor', this.value)"></select>
+            </div>
+            <div class="input-cell">
+              <label for="gpa-math">수학</label>
+              <select id="gpa-math" onchange="updateGpaSubject('math', this.value)"></select>
+            </div>
+            <div class="input-cell">
+              <label for="gpa-eng">영어</label>
+              <select id="gpa-eng" onchange="updateGpaSubject('eng', this.value)"></select>
+            </div>
+            <div class="input-cell">
+              <label for="gpa-soc">통합사회</label>
+              <select id="gpa-soc" onchange="updateGpaSubject('soc', this.value)"></select>
+            </div>
+            <div class="input-cell">
+              <label for="gpa-sci">통합과학</label>
+              <select id="gpa-sci" onchange="updateGpaSubject('sci', this.value)"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="gpa-sim-box">
+          <label for="gpa-slider" class="field-label">2-2. 평균 내신 미세 조정 시뮬레이터 (1.00 ~ 5.00등급)</label>
+          <p class="field-hint">위 과목 등급을 바꾸면 자동 계산되며, 아래 슬라이더로 "다음 시험에서 0.2등급 올렸을 때" 목표 대학군 변화를 바로 실험할 수 있습니다.</p>
+          <div class="gpa-sim-row">
+            <input type="range" id="gpa-slider" min="1.0" max="5.0" step="0.05" value="1.6" oninput="syncGpaFromSlider(this.value)">
+            <div class="input-cell">
+              <label for="gpa-number">평균 등급</label>
+              <input type="number" id="gpa-number" min="1.0" max="5.0" step="0.05" value="1.6" oninput="syncGpaFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">2-3. 동일 등급 내 원점수·성취도 수준 (5등급제 변별 핵심)</span>
+          <div class="choice-grid-3" role="radiogroup" aria-label="원점수 성취도 수준">
+            <button type="button" class="radio-card" data-raw="A" onclick="setRawLevel('A')">
+              <strong>90점 이상(A) 다수</strong>
+              <span>등급 내 상위권 · 학종 유리</span>
+            </button>
+            <button type="button" class="radio-card" data-raw="B" onclick="setRawLevel('B')">
+              <strong>80점대(B) 중심</strong>
+              <span>중간 수준 · 세특 보완 필요</span>
+            </button>
+            <button type="button" class="radio-card" data-raw="C" onclick="setRawLevel('C')">
+              <strong>70점대(C 이하) 포함</strong>
+              <span>원점수 방어 및 상승 시급</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Tier Distribution Visual SVG -->
+        <div class="spectrum-wrap">
+          <span class="field-label">내신 5등급제 누적 비율 위치 및 구 9등급제 환산 스펙트럼</span>
+          <svg id="spectrum-svg" class="spectrum-svg" viewBox="0 0 680 120" role="img" aria-label="내신 5등급제 위치 차트"></svg>
+        </div>
+
+        <div id="step2-diagnosis-box" class="aside-box">
+          <h3 id="step2-diag-title" class="aside-box-title">—</h3>
+          <p id="step2-diag-body">—</p>
+        </div>
+      </section>
+
+      <!-- STEP 03 -->
+      <section id="step-3" class="step-card">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="index-num">STEP 03</span>
+            <h2>강점 기반 학생부종합 · 학생부교과 · 논술 · 정시 전형 추천</h2>
+          </div>
+          <span id="step3-status" class="status-tag tag-petrol">자동 산출</span>
+        </div>
+        <p class="step-desc">스스로 자신 있는 과목과 학습·활동 강점, 희망 계열을 선택하면 4대 대입 전형 적합도와 목표 대학군을 산출합니다.</p>
+
+        <div class="field-group">
+          <span class="field-label">3-1. 희망 진로 계열 선택</span>
+          <div class="choice-grid-4" role="radiogroup" aria-label="희망 계열">
+            <button type="button" class="radio-card" data-track="humanities" onclick="setCareerTrack('humanities')">
+              <strong>인문·사회·상경</strong>
+              <span>어문·경영·법정·미디어</span>
+            </button>
+            <button type="button" class="radio-card" data-track="stem" onclick="setCareerTrack('stem')">
+              <strong>자연·공학·IT</strong>
+              <span>전자·컴공·기계·자연과학</span>
+            </button>
+            <button type="button" class="radio-card" data-track="medical" onclick="setCareerTrack('medical')">
+              <strong>의약학·생명보건</strong>
+              <span>의치한약수·간호·바이오</span>
+            </button>
+            <button type="button" class="radio-card" data-track="undecided" onclick="setCareerTrack('undecided')">
+              <strong>통합 탐색 중</strong>
+              <span>고2 선택과목 결정 전</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">3-2. 스스로 자신 있는 과목 (복수 선택 가능)</span>
+          <div id="subject-chips" class="chip-wrap"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">3-3. 나의 핵심 학습·대입 강점 (해당 항목 모두 선택)</span>
+          <div id="strength-chips" class="choice-grid-2"></div>
+        </div>
+      </section>
+
+      <!-- STEP 04 -->
+      <section id="step-4" class="step-card">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <span class="index-num">STEP 04</span>
+            <h2>고1 시기 점검 전략 &amp; 실행 체크리스트</h2>
+          </div>
+          <span id="step4-status" class="status-tag tag-positive">맞춤 플랜</span>
+        </div>
+        <p class="step-desc">진단된 성향과 내신·모의고사 균형에 따라, 양천고 1학년이 2학년 진급 전 반드시 점검해야 할 4대 전략과 실행 체크리스트를 제공합니다.</p>
+
+        <div id="strategy-cards" class="strategy-grid"></div>
+
+        <div class="field-group">
+          <div class="checklist-header">
+            <span class="field-label">고1 맞춤 실행 점검 체크리스트 (자동 저장됨)</span>
+            <span id="checklist-progress-label" class="status-tag tag-petrol">0 / 6 완료 (0%)</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="checklist-progress-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div id="checklist-items" class="checklist-box"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Column: Live Analytical Briefing -->
+    <aside class="results-column" aria-label="실시간 전형 적합도 및 목표 대학군 분석">
+
+      <!-- 4-Track Suitability Chart -->
+      <div class="figure-card">
+        <div class="card-kicker">
+          <span>4대 대입 전형 적합도 지수</span>
+          <span class="status-tag tag-gold">100점 만점 기준</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="trackChart" aria-label="학생부종합, 학생부교과, 논술, 정시 적합도 막대 차트"></canvas>
+        </div>
+        <div id="track-rank-list" class="rank-list"></div>
+      </div>
+
+      <!-- Target University Tier Matrix -->
+      <div class="figure-card">
+        <div class="card-kicker">
+          <span>맞춤형 목표 대학군 로드맵</span>
+          <span id="target-mode-tag" class="status-tag tag-petrol">수시·정시 비교</span>
+        </div>
+        <p class="field-hint">입력하신 내신 5등급제 구간과 모의고사 성적, 강점을 결합한 예상 지원권입니다. (수능 최저 충족 여부에 따라 수시 상향 폭이 달라집니다.)</p>
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>수시 기준 목표 대학군</th>
+              <th>정시 기준 (현재 모평)</th>
+            </tr>
+          </thead>
+          <tbody id="university-tier-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Key Caution / Action Note -->
+      <div id="counselor-note-box" class="aside-box">
+        <h3 id="counselor-note-title" class="aside-box-title">양천고 고1 진학 핵심 조언</h3>
+        <p id="counselor-note-body">—</p>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <footer class="source-footer">
+    <div><strong>설계 근거 및 안내:</strong> 본 진단기는 고교학점제 및 2028학년도 대입 개편에 따른 <strong>내신 5등급제(1등급 상위 10%, 2등급 누적 34%, 3등급 누적 66%, 4등급 누적 90%, 5등급 누적 100%)</strong>와 모의고사(9등급제) 상대 위치를 결합해 양천고 1학년 학생의 초기 진학 방향 탐색을 돕기 위해 설계된 참고용 시뮬레이터입니다.</div>
+    <div>실제 수시·정시 지원 시에는 2·3학년 내신 추이, 2028 수능 통합형(국·수·탐) 점수 분포, 대학별 권장과목 이수 여부 및 세부능력·특기사항(세특) 경쟁력을 반드시 담임선생님·진학상담부와 함께 최종 점검하시기 바랍니다.</div>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+const QUESTIONS = [
+  {
+    id: 'q1',
+    text: `모의고사(학력평가) 성적이 학교 내신 등급에 비해 일관되게 더 잘 나온다.`
+  },
+  {
+    id: 'q2',
+    text: `긴 지문 독해, 낯선 자료 해석, 제한 시간 내 문제 풀이에 강점이 있다.`
+  },
+  {
+    id: 'q3',
+    text: `수행평가·암기형 지필 대비보다 원리 이해와 수능 기출 심화 풀이가 더 잘 맞는다.`
+  },
+  {
+    id: 'q4',
+    text: `정시를 고민하는 이유가 '수능 자신감'보다 '내신·수행평가 부담 피하기'에 가깝다.`,
+    reverse: true
+  }
+];
+
+const SUBJECT_OPTIONS = [
+  { id: 'kor', label: `국어 (독서·문학·언매/화작)` },
+  { id: 'math', label: `수학 (대수·미적분·확통/기하)` },
+  { id: 'eng', label: `영어 (독해·어법)` },
+  { id: 'soc', label: `사회·역사 (정치·경제·윤리)` },
+  { id: 'sci', label: `과학 (물·화·생·지)` },
+  { id: 'info', label: `정보·융합 탐구 (코딩·데이터)` }
+];
+
+const STRENGTH_OPTIONS = [
+  { id: 'diligence', title: `성실한 내신·수행 관리`, desc: `꾸준한 암기·과제 마감·지필 방어력` },
+  { id: 'inquiry', title: `탐구 보고서·세특 깊이`, desc: `주제 탐구·실험·교과 심화 기록 강점` },
+  { id: 'stemLogic', title: `수리·과학 논리 서술력`, desc: `단계별 풀이·수리 추론·증명 강점` },
+  { id: 'essay', title: `비판적 독해·인문 글쓰기`, desc: `제시문 분석·논증적 글쓰기 강점` },
+  { id: 'mockSense', title: `모의고사 실전 감각`, desc: `시간 배분·낯선 문항 대처·수능 집중력` },
+  { id: 'speaking', title: `발표·토론·면접 표현력`, desc: `수업 참여·질의응답·제시문 구술 강점` }
+];
+
+const PRESETS = {
+  balanced: {
+    presetId: 'balanced',
+    intent: 'both',
+    mock: { kor: 2, math: 2, eng: 2, tam: 2 },
+    questions: { q1: 'mid', q2: 'yes', q3: 'mid', q4: 'no' },
+    gpaSubjects: { kor: 2, math: 1, eng: 2, soc: 2, sci: 1 },
+    gpaAvg: 1.6,
+    gpaManualOverride: false,
+    rawLevel: 'A',
+    careerTrack: 'stem',
+    subjects: ['math', 'sci'],
+    strengths: ['diligence', 'inquiry', 'mockSense'],
+    checklist: {}
+  },
+  trueJeongsi: {
+    presetId: 'trueJeongsi',
+    intent: 'jeongsi',
+    mock: { kor: 2, math: 1, eng: 1, tam: 2 },
+    questions: { q1: 'yes', q2: 'yes', q3: 'yes', q4: 'no' },
+    gpaSubjects: { kor: 3, math: 2, eng: 3, soc: 4, sci: 3 },
+    gpaAvg: 3.0,
+    gpaManualOverride: false,
+    rawLevel: 'B',
+    careerTrack: 'stem',
+    subjects: ['math', 'eng', 'sci'],
+    strengths: ['mockSense', 'stemLogic'],
+    checklist: {}
+  },
+  escapeJeongsi: {
+    presetId: 'escapeJeongsi',
+    intent: 'jeongsi',
+    mock: { kor: 4, math: 5, eng: 4, tam: 4 },
+    questions: { q1: 'no', q2: 'no', q3: 'no', q4: 'yes' },
+    gpaSubjects: { kor: 3, math: 4, eng: 3, soc: 3, sci: 4 },
+    gpaAvg: 3.4,
+    gpaManualOverride: false,
+    rawLevel: 'C',
+    careerTrack: 'undecided',
+    subjects: ['soc'],
+    strengths: ['speaking'],
+    checklist: {}
+  },
+  hakjong: {
+    presetId: 'hakjong',
+    intent: 'susi',
+    mock: { kor: 2, math: 3, eng: 2, tam: 3 },
+    questions: { q1: 'no', q2: 'mid', q3: 'no', q4: 'no' },
+    gpaSubjects: { kor: 2, math: 2, eng: 2, soc: 2, sci: 3 },
+    gpaAvg: 2.2,
+    gpaManualOverride: false,
+    rawLevel: 'A',
+    careerTrack: 'humanities',
+    subjects: ['kor', 'soc', 'eng'],
+    strengths: ['inquiry', 'essay', 'speaking'],
+    checklist: {}
+  }
+};
+
+let appState = JSON.parse(JSON.stringify(PRESETS.balanced));
+let trackChartInstance = null;
+let latestDiagnosis = null;
+
+function cloneState(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function getCssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function populateSelects() {
+  const mockIds = ['mock-kor', 'mock-math', 'mock-eng', 'mock-tam'];
+  mockIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = '';
+    for (let g = 1; g <= 9; g++) {
+      const opt = document.createElement('option');
+      opt.value = String(g);
+      opt.textContent = `${g}등급`;
+      el.appendChild(opt);
+    }
+  });
+
+  const gpaIds = ['gpa-kor', 'gpa-math', 'gpa-eng', 'gpa-soc', 'gpa-sci'];
+  gpaIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = '';
+    const labels = [
+      `1등급 (상위 10%)`,
+      `2등급 (상위 34%)`,
+      `3등급 (상위 66%)`,
+      `4등급 (상위 90%)`,
+      `5등급 (상위 100%)`
+    ];
+    for (let g = 1; g <= 5; g++) {
+      const opt = document.createElement('option');
+      opt.value = String(g);
+      opt.textContent = labels[g - 1];
+      el.appendChild(opt);
+    }
+  });
+}
+
+function renderDynamicControls() {
+  const qContainer = document.getElementById('jeongsi-questions');
+  if (qContainer) {
+    qContainer.innerHTML = '';
+    QUESTIONS.forEach(function(q) {
+      const row = document.createElement('div');
+      row.className = 'question-row';
+
+      const textEl = document.createElement('div');
+      textEl.className = 'question-text';
+      textEl.textContent = q.text;
+
+      const btnGroup = document.createElement('div');
+      btnGroup.className = 'seg-group';
+      btnGroup.setAttribute('role', 'group');
+      btnGroup.setAttribute('aria-label', q.text);
+
+      const opts = [
+        { val: 'yes', label: `그렇다` },
+        { val: 'mid', label: `보통` },
+        { val: 'no', label: `아니다` }
+      ];
+      opts.forEach(function(o) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seg-btn' + (appState.questions[q.id] === o.val ? ' is-selected' : '');
+        b.textContent = o.label;
+        b.onclick = function() { setQuestion(q.id, o.val); };
+        btnGroup.appendChild(b);
+      });
+
+      row.appendChild(textEl);
+      row.appendChild(btnGroup);
+      qContainer.appendChild(row);
+    });
+  }
+
+  const subjWrap = document.getElementById('subject-chips');
+  if (subjWrap) {
+    subjWrap.innerHTML = '';
+    SUBJECT_OPTIONS.forEach(function(s) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const active = appState.subjects.indexOf(s.id) !== -1;
+      btn.className = 'chip-btn' + (active ? ' is-selected' : '');
+      btn.innerHTML = `<strong>${s.label}</strong><span>${active ? '선택됨 (자신 있는 과목)' : '클릭하여 선택'}</span>`;
+      btn.onclick = function() { toggleSubject(s.id); };
+      subjWrap.appendChild(btn);
+    });
+  }
+
+  const strWrap = document.getElementById('strength-chips');
+  if (strWrap) {
+    strWrap.innerHTML = '';
+    STRENGTH_OPTIONS.forEach(function(st) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const active = appState.strengths.indexOf(st.id) !== -1;
+      btn.className = 'radio-card' + (active ? ' is-selected' : '');
+      btn.innerHTML = `<strong>${st.title}</strong><span>${st.desc}</span>`;
+      btn.onclick = function() { toggleStrength(st.id); };
+      strWrap.appendChild(btn);
+    });
+  }
+}
+
+function syncFormInputs() {
+  document.querySelectorAll('.btn-preset').forEach(function(b) {
+    b.classList.toggle('is-active', b.dataset.preset === appState.presetId);
+  });
+
+  document.querySelectorAll('[data-intent]').forEach(function(b) {
+    b.classList.toggle('is-selected', b.dataset.intent === appState.intent);
+  });
+
+  document.querySelectorAll('[data-raw]').forEach(function(b) {
+    b.classList.toggle('is-selected', b.dataset.raw === appState.rawLevel);
+  });
+
+  document.querySelectorAll('[data-track]').forEach(function(b) {
+    b.classList.toggle('is-selected', b.dataset.track === appState.careerTrack);
+  });
+
+  ['kor', 'math', 'eng', 'tam'].forEach(function(k) {
+    const el = document.getElementById('mock-' + k);
+    if (el) el.value = String(appState.mock[k]);
+  });
+
+  ['kor', 'math', 'eng', 'soc', 'sci'].forEach(function(k) {
+    const el = document.getElementById('gpa-' + k);
+    if (el) el.value = String(appState.gpaSubjects[k]);
+  });
+
+  const slider = document.getElementById('gpa-slider');
+  const num = document.getElementById('gpa-number');
+  if (slider) slider.value = appState.gpaAvg.toFixed(2);
+  if (num) num.value = appState.gpaAvg.toFixed(2);
+
+  renderDynamicControls();
+}
+
+// Convert 5-tier GPA (1.0 - 5.0) to approximate cumulative percentile (0 - 100, lower is better)
+function gpa5ToPercentile(gpa) {
+  if (gpa <= 1.0) return 5;
+  if (gpa <= 2.0) return 10 + (gpa - 1.0) * 24;
+  if (gpa <= 3.0) return 34 + (gpa - 2.0) * 32;
+  if (gpa <= 4.0) return 66 + (gpa - 3.0) * 24;
+  return 90 + (gpa - 4.0) * 10;
+}
+
+// Approximate equivalent in legacy 9-tier scale for intuitive reference
+function gpa5ToLegacy9(gpa) {
+  if (gpa <= 1.0) return 1.0;
+  if (gpa <= 2.0) return 1.0 + (gpa - 1.0) * 2.5;
+  if (gpa <= 3.0) return 3.5 + (gpa - 2.0) * 2.2;
+  if (gpa <= 4.0) return 5.7 + (gpa - 3.0) * 2.0;
+  return 7.7 + (gpa - 4.0) * 1.3;
+}
+
+// Convert 9-tier mock exam average (1.0 - 9.0) to approximate percentile (lower is better)
+function mock9ToPercentile(avg) {
+  if (avg <= 1.0) return 4;
+  if (avg <= 2.0) return 4 + (avg - 1.0) * 7;
+  if (avg <= 3.0) return 11 + (avg - 2.0) * 12;
+  if (avg <= 4.0) return 23 + (avg - 3.0) * 17;
+  if (avg <= 5.0) return 40 + (avg - 4.0) * 20;
+  if (avg <= 6.0) return 60 + (avg - 5.0) * 17;
+  if (avg <= 7.0) return 77 + (avg - 6.0) * 12;
+  if (avg <= 8.0) return 89 + (avg - 7.0) * 7;
+  return 96 + (avg - 8.0) * 4;
+}
+
+function computeDiagnosis() {
+  const gpa = appState.gpaAvg;
+  const mockKMT = (appState.mock.kor + appState.mock.math + appState.mock.tam) / 3;
+  const mockEng = appState.mock.eng;
+  const mockEffective = mockKMT + (mockEng >= 3 ? (mockEng - 2) * 0.25 : 0);
+
+  const gpaPct = gpa5ToPercentile(gpa);
+  const mockPct = mock9ToPercentile(mockEffective);
+  const legacy9 = gpa5ToLegacy9(gpa);
+
+  // Mindset score for true jeongsi vs escape
+  let aptitudeScore = 0;
+  QUESTIONS.forEach(function(q) {
+    const ans = appState.questions[q.id];
+    if (!q.reverse) {
+      if (ans === 'yes') aptitudeScore += 2;
+      else if (ans === 'mid') aptitudeScore += 1;
+    } else {
+      if (ans === 'yes') aptitudeScore -= 3;
+      else if (ans === 'no') aptitudeScore += 2;
+    }
+  });
+
+  const isMockMuchBetter = (gpaPct - mockPct) >= 12 || (mockEffective <= 2.2 && gpa >= 2.4);
+  const isEscapeReason = appState.questions.q4 === 'yes';
+
+  let jeongsiDiagnosis = '';
+  let jeongsiTag = '';
+  let jeongsiTone = 'petrol';
+  let jeongsiDetail = '';
+
+  if (appState.intent === 'jeongsi' && (mockEffective >= 3.2 || isEscapeReason || (!isMockMuchBetter && aptitudeScore <= 1))) {
+    jeongsiDiagnosis = `도피형 정시 주의`;
+    jeongsiTag = `주의 필요`;
+    jeongsiTone = 'error';
+    jeongsiDetail = `정시 중심을 희망하고 있으나 현재 모의고사(국·수·탐 평균 ${mockKMT.toFixed(1)}등급)가 내신 위치보다 확실히 앞서지 못하거나 내신 부담 회피 성향이 감지됩니다. 고1 시기 성급히 내신을 놓으면 고3 때 N수생 합류로 정시 등급마저 밀릴 위험이 큽니다.`;
+  } else if (isMockMuchBetter && aptitudeScore >= 3 && mockEffective <= 2.6) {
+    jeongsiDiagnosis = `진짜 정시형 (수능 강점)`;
+    jeongsiTag = `수능 우위`;
+    jeongsiTone = 'positive';
+    jeongsiDetail = `내신(5등급제 ${gpa.toFixed(2)}등급, 상위 약 ${Math.round(gpaPct)}%) 대비 모의고사(국·수·탐 평균 ${mockKMT.toFixed(1)}등급, 상위 약 ${Math.round(mockPct)}%) 위치가 뚜렷하게 높고 수능형 사고력도 뒷받침됩니다. 정시를 주축으로 두되 내신 최소 방어선(3등급대 초중반 이상)과 논술·수능최저 카드를 함께 유지하는 전략이 유효합니다.`;
+  } else if (mockEffective <= 2.5 && gpa <= 2.3) {
+    jeongsiDiagnosis = `수시·정시 균형형`;
+    jeongsiTag = `최적 균형`;
+    jeongsiTone = 'positive';
+    jeongsiDetail = `내신과 모의고사 모두 상위권 균형을 유지하고 있습니다. 고1 시기에는 내신 1~2등급 유지로 수시(학종·교과) 문을 넓게 열어두면서 모의고사로 수능 최저학력기준과 정시 보험을 동시에 확보하는 최상의 흐름입니다.`;
+  } else if (gpaPct < mockPct - 5) {
+    jeongsiDiagnosis = `수시 집중형 (내신 우위)`;
+    jeongsiTag = `내신 우위`;
+    jeongsiTone = 'petrol';
+    jeongsiDetail = `모의고사보다 학교 내신 성취가 더 안정적입니다. 정시로 급선회하기보다 5등급제 내신 관리와 세특을 주력으로 삼고, 모의고사는 '수시 수능 최저 충족'을 목표로 국어·영어·탐구부터 단계적으로 끌어올리는 전략이 맞습니다.`;
+  } else {
+    jeongsiDiagnosis = `수시·수능 병행 탐색형`;
+    jeongsiTag = `균형 점검`;
+    jeongsiTone = 'warning';
+    jeongsiDetail = `내신과 모의고사 위치가 비슷하게 형성되어 있습니다. 고1 시기에 어느 한쪽을 포기하기보다 주요 과목 5등급제 1~2등급 진입과 모의고사 기출 학습을 병행하며 고2 1학기까지 주력 트랙을 좁혀가야 합니다.`;
+  }
+
+  // Step 2 GPA Tier classification
+  let gpaTierLabel = '';
+  let gpaTierSummary = '';
+  let rawNote = '';
+  if (appState.rawLevel === 'A') {
+    rawNote = `원점수 90점 이상(성취도 A) 비중이 높아 5등급제 내에서도 정성평가(학종) 및 성취수준 평가에서 긍정적 시그널을 줄 수 있습니다.`;
+  } else if (appState.rawLevel === 'B') {
+    rawNote = `원점수 80점대(B) 중심이므로, 5등급제 등급 유지와 함께 2학년부터 원점수 A 진입과 세특 심화 기록으로 변별력을 보완해야 합니다.`;
+  } else {
+    rawNote = `70점대(C 이하) 과목이 포함되어 있어 등급 경계 이탈 위험이 있습니다. 5등급제에서는 한 등급 하락 폭이 크므로 취약 과목 기본기 복구가 최우선입니다.`;
+  }
+
+  if (gpa <= 1.45) {
+    gpaTierLabel = `최상위 1등급 초중반 구간`;
+    gpaTierSummary = `양천고 내신 최상위권(추정 상위 ~${Math.round(gpaPct)}%)입니다. 학생부교과·종합 모두 최상위권 대학군 진입이 가능한 위치이며, 5등급제 특성상 세특 깊이와 수능 최저(또는 정시 경쟁력)가 합불을 가릅니다. ${rawNote}`;
+  } else if (gpa <= 1.95) {
+    gpaTierLabel = `상위권 1후반~2초반 구간`;
+    gpaTierSummary = `주요 상위권 대학 수시 핵심 구간(추정 상위 ~${Math.round(gpaPct)}%)입니다. 2학년 선택과목에서 1등급을 추가 확보하면 최상위권 학종 도약이 가능하며, 교과전형에서는 수능 최저 충족 여부가 결정적입니다. ${rawNote}`;
+  } else if (gpa <= 2.45) {
+    gpaTierLabel = `인서울 주요대 2등급 중반 구간`;
+    gpaTierSummary = `인서울 중상위~상위권 수시 전략 구간(추정 상위 ~${Math.round(gpaPct)}%)입니다. 단순 교과 성적만으로는 상위 대학 컷이 높을 수 있으므로 교과+세특(학생부종합)과 수능 최저 경쟁력을 결합해야 합니다. ${rawNote}`;
+  } else if (gpa <= 2.95) {
+    gpaTierLabel = `2등급 후반 전략 분기 구간`;
+    gpaTierSummary = `인서울 중위권 학종 및 수도권 주요대 지원권(추정 상위 ~${Math.round(gpaPct)}%)입니다. 고1 2등급 후반은 고2 성적 우상향과 전공 연계 세특을 만들면 학종 상향이 가능하며, 모평 성적에 따라 논술·정시 병행 비중을 점검해야 합니다. ${rawNote}`;
+  } else if (gpa <= 3.65) {
+    gpaTierLabel = `3등급 초중반 전환 점검 구간`;
+    gpaTierSummary = `내신 교과 전형만으로 인서울 주요대 진입이 쉽지 않은 구간(추정 상위 ~${Math.round(gpaPct)}%)입니다. 내신 2등급대 회복 노력을 유지하되, 모의고사 성적이 뒷받침된다면 논술전형과 정시 트랙 비중을 전략적으로 높여야 합니다. ${rawNote}`;
+  } else {
+    gpaTierLabel = `3등급 후반~5등급 재설계 구간`;
+    gpaTierSummary = `내신 중심 수시 경쟁력이 낮아진 구간(추정 상위 ~${Math.round(gpaPct)}%)입니다. 무작정 내신을 포기하기보다 주요 2~3과목 성적 반등으로 기초 학력을 확인하고, 모의고사(국·수·영) 실전 감각을 끌어올려 논술·정시 또는 적정 대학군을 현실적으로 설계해야 합니다. ${rawNote}`;
+  }
+
+  // Step 3: 4 Admission Track Suitability Scores (0-100)
+  const has = function(id) { return appState.strengths.indexOf(id) !== -1; };
+  const hasSubj = function(id) { return appState.subjects.indexOf(id) !== -1; };
+
+  // 1) 학생부종합 (Comprehensive)
+  let scoreHakjong = 82 - (gpa - 1.0) * 14;
+  if (appState.rawLevel === 'A') scoreHakjong += 8;
+  if (appState.rawLevel === 'C') scoreHakjong -= 6;
+  if (has('inquiry')) scoreHakjong += 12;
+  if (has('diligence')) scoreHakjong += 5;
+  if (has('speaking')) scoreHakjong += 7;
+  if (has('essay') || has('stemLogic')) scoreHakjong += 5;
+  if (appState.subjects.length >= 2) scoreHakjong += 3;
+  if (appState.intent === 'susi') scoreHakjong += 4;
+
+  // 2) 학생부교과 (Grade-based)
+  let scoreGyogwa = 90 - (gpa - 1.0) * 20;
+  if (has('diligence')) scoreGyogwa += 8;
+  if (appState.rawLevel === 'A') scoreGyogwa += 4;
+  if (mockKMT <= 2.5) scoreGyogwa += 6; // 수능 최저 충족 가점
+  if (gpa > 3.2) scoreGyogwa -= 12;
+
+  // 3) 논술 (Essay-exam)
+  let scoreNonsul = 50 + (4.5 - mockEffective) * 7;
+  if (gpa >= 2.2 && gpa <= 3.8) scoreNonsul += 10; // 내신 약점 보완 효용
+  if (appState.careerTrack === 'humanities' && (has('essay') || hasSubj('kor') || hasSubj('soc'))) scoreNonsul += 14;
+  if ((appState.careerTrack === 'stem' || appState.careerTrack === 'medical') && (has('stemLogic') || hasSubj('math') || hasSubj('sci'))) scoreNonsul += 15;
+  if (appState.careerTrack === 'undecided' && (has('essay') || has('stemLogic'))) scoreNonsul += 10;
+  if (mockEffective > 4.0) scoreNonsul -= 14; // 수능 최저 미충족 리스크
+  if (has('mockSense')) scoreNonsul += 6;
+
+  // 4) 정시 (CSAT)
+  let scoreJeongsi = 88 - (mockEffective - 1.0) * 14;
+  if (has('mockSense')) scoreJeongsi += 10;
+  if (isMockMuchBetter) scoreJeongsi += 8;
+  if (aptitudeScore >= 3) scoreJeongsi += 5;
+  if (isEscapeReason && mockEffective >= 3.0) scoreJeongsi -= 12;
+
+  const clampScore = function(v) { return Math.max(18, Math.min(98, Math.round(v))); };
+
+  const tracks = [
+    {
+      id: 'hakjong',
+      name: `학생부종합전형`,
+      score: clampScore(scoreHakjong),
+      reason: buildTrackReason('hakjong', gpa, mockKMT, has, hasSubj)
+    },
+    {
+      id: 'gyogwa',
+      name: `학생부교과전형`,
+      score: clampScore(scoreGyogwa),
+      reason: buildTrackReason('gyogwa', gpa, mockKMT, has, hasSubj)
+    },
+    {
+      id: 'nonsul',
+      name: `논술전형`,
+      score: clampScore(scoreNonsul),
+      reason: buildTrackReason('nonsul', gpa, mockKMT, has, hasSubj)
+    },
+    {
+      id: 'jeongsi',
+      name: `정시전형 (수능)`,
+      score: clampScore(scoreJeongsi),
+      reason: buildTrackReason('jeongsi', gpa, mockKMT, has, hasSubj)
+    }
+  ];
+
+  tracks.sort(function(a, b) { return b.score - a.score; });
+
+  // Target University Tiers (Susi vs Jeongsi)
+  const susiTiers = getSusiUniversityTiers(gpa, mockEffective, has('inquiry'));
+  const jeongsiTiers = getJeongsiUniversityTiers(mockEffective);
+
+  // Overall Headline Verdict
+  let verdictHeadline = '';
+  let verdictBadge = '';
+  let verdictHeroTone = 'petrol';
+  let verdictSummary = '';
+
+  if (jeongsiDiagnosis === `도피형 정시 주의`) {
+    verdictHeadline = `도피형 정시 경보 — 내신 회복 + 기본기 병행`;
+    verdictBadge = `진학 방향 재점검`;
+    verdictHeroTone = 'warning';
+    verdictSummary = `현재 모의고사(${mockKMT.toFixed(1)}등급)가 정시 전환을 뒷받침하지 못합니다. 5등급제 내신 반등과 모평 2~3등급 진입을 동시에 노리는 현실적 병행이 필요합니다.`;
+  } else if (jeongsiDiagnosis === `진짜 정시형 (수능 강점)`) {
+    verdictHeadline = `진짜 정시형 — ${tracks[0].name} 중심 · ${tracks[1].name} 병행`;
+    verdictBadge = `수능 강점 확인`;
+    verdictHeroTone = 'positive';
+    verdictSummary = `모의고사 역량이 내신보다 뚜렷하게 우수합니다. 정시 1순위를 유지하면서 내신 방어선과 논술/수능최저형 수시 카드를 함께 확보하세요.`;
+  } else {
+    verdictHeadline = `${tracks[0].name} 우선 · ${tracks[1].name} 병행`;
+    verdictBadge = jeongsiDiagnosis;
+    verdictHeroTone = gpa <= 2.3 || mockEffective <= 2.3 ? 'positive' : 'petrol';
+    verdictSummary = `내신 5등급제 ${gpa.toFixed(2)}등급과 모평 ${mockKMT.toFixed(1)}등급, 선택한 강점을 종합할 때 ${tracks[0].name} 경쟁력이 가장 높습니다.`;
+  }
+
+  // Step 4 Strategies & Checklist
+  const strategies = buildStrategies(gpa, mockKMT, mockEng, jeongsiDiagnosis, tracks[0].id);
+  const checklistItems = buildChecklistItems(jeongsiDiagnosis, tracks[0].id, gpa);
+
+  return {
+    gpa,
+    gpaPct,
+    legacy9,
+    mockKMT,
+    mockEng,
+    mockEffective,
+    mockPct,
+    jeongsiDiagnosis,
+    jeongsiTag,
+    jeongsiTone,
+    jeongsiDetail,
+    gpaTierLabel,
+    gpaTierSummary,
+    tracks,
+    susiTiers,
+    jeongsiTiers,
+    verdictHeadline,
+    verdictBadge,
+    verdictHeroTone,
+    verdictSummary,
+    strategies,
+    checklistItems
+  };
+}
+
+function buildTrackReason(trackId, gpa, mockKMT, has, hasSubj) {
+  if (trackId === 'hakjong') {
+    const pts = [];
+    if (gpa <= 2.6) pts.push(`5등급제 ${gpa.toFixed(2)}등급 내신 기반`);
+    if (has('inquiry')) pts.push(`탐구·세특 강점`);
+    if (has('speaking')) pts.push(`면접·표현력 강점`);
+    if (appState.rawLevel === 'A') pts.push(`원점수 A 수준`);
+    return pts.length ? `${pts.join(', ')}이 맞물려 서류 정성평가 경쟁력이 높습니다.` : `교과 연계 탐구와 세특을 보강하면 수시 확장성이 큽니다.`;
+  }
+  if (trackId === 'gyogwa') {
+    if (gpa <= 2.0) return `내신 ${gpa.toFixed(2)}등급으로 정량 반영 비중이 높은 교과전형 지원권에 부합합니다.`;
+    return `내신 5등급제에서 교과전형은 등급 컷이 촘촘하므로, 수능 최저 충족과 성적 상승이 뒷받침되어야 합니다.`;
+  }
+  if (trackId === 'nonsul') {
+    const fit = (appState.careerTrack === 'stem' || appState.careerTrack === 'medical') ? `수리·과학 서술` : `인문·통합 논술`;
+    return `${fit} 강점과 모평 ${mockKMT.toFixed(1)}등급의 수능 최저 대응력을 활용하면 내신 대비 상향 지원이 가능합니다.`;
+  }
+  return `모의고사 국·수·탐 ${mockKMT.toFixed(1)}등급의 실전 감각과 문제 해결력을 정시(수능 위주)로 극대화할 수 있습니다.`;
+}
+
+function getSusiUniversityTiers(gpa, mockEff, hasInquiry) {
+  const adj = hasInquiry ? -0.15 : 0;
+  const g = gpa + adj;
+  const hasStrongMin = mockEff <= 2.2;
+
+  if (g <= 1.35) {
+    return {
+      reach: `서울대 · 의약학계열 · 카이스트/포스텍`,
+      fit: `연세대 · 고려대 · 서강대 · 성균관대 · 한양대`,
+      safe: `중앙대 · 경희대 · 한국외대 · 서울시립대${hasStrongMin ? ' (수능최저 안정)' : ''}`
+    };
+  }
+  if (g <= 1.85) {
+    return {
+      reach: `연세대 · 고려대 · 서강대 · 성균관대 · 한양대`,
+      fit: `중앙대 · 경희대 · 한국외대 · 서울시립대 · 건국대`,
+      safe: `동국대 · 홍익대 · 숙명여대 · 국민대 · 숭실대`
+    };
+  }
+  if (g <= 2.35) {
+    return {
+      reach: `서강대 · 성균관대 · 한양대(학종) · 중앙대 · 경희대`,
+      fit: `건국대 · 동국대 · 홍익대 · 숙명여대 · 인하대 · 아주대`,
+      safe: `국민대 · 숭실대 · 세종대 · 단국대 · 과기대`
+    };
+  }
+  if (g <= 2.85) {
+    return {
+      reach: `건국대 · 동국대 · 홍익대(학종/논술) · 한국외대`,
+      fit: `국민대 · 숭실대 · 세종대 · 단국대 · 광운대 · 명지대`,
+      safe: `상명대 · 가톨릭대 · 경기대 · 인천대 · 수도권 주요대`
+    };
+  }
+  if (g <= 3.55) {
+    return {
+      reach: `인서울 중위권 (논술전형 활용) · 국숭세단(학종 상향)`,
+      fit: `가톨릭대 · 경기대 · 인천대 · 한성대 · 서경대 · 삼육대`,
+      safe: `수도권 4년제 · 지방 거점국립대 적정학과`
+    };
+  }
+  return {
+    reach: `수도권 주요대 (논술·실기·특기자형 상향)`,
+    fit: `수도권 4년제 대학 적정 지원권`,
+    safe: `충청·강원권 4년제 · 특성화/전문학사 연계`
+  };
+}
+
+function getJeongsiUniversityTiers(mockEff) {
+  if (mockEff <= 1.35) {
+    return {
+      reach: `의약학계열 · 서울대 최상위`,
+      fit: `서울대 · 연세대 · 고려대`,
+      safe: `서강대 · 성균관대 · 한양대`
+    };
+  }
+  if (mockEff <= 1.95) {
+    return {
+      reach: `연세대 · 고려대 (인기학과 도전)`,
+      fit: `서강대 · 성균관대 · 한양대 · 중앙대`,
+      safe: `경희대 · 한국외대 · 서울시립대 · 건국대`
+    };
+  }
+  if (mockEff <= 2.65) {
+    return {
+      reach: `중앙대 · 경희대 · 한국외대 · 서울시립대`,
+      fit: `건국대 · 동국대 · 홍익대 · 숙명여대`,
+      safe: `국민대 · 숭실대 · 세종대 · 단국대`
+    };
+  }
+  if (mockEff <= 3.45) {
+    return {
+      reach: `국민대 · 숭실대 · 세종대 · 과기대`,
+      fit: `광운대 · 명지대 · 상명대 · 가천대 · 인천대`,
+      safe: `경기대 · 한신대 · 수도권 대학군`
+    };
+  }
+  return {
+    reach: `수도권 중위권 (국·수·영 취약 과목 집중 보완 시)`,
+    fit: `수도권 외곽 · 지방 거점국립대 일반학과`,
+    safe: `4년제 적정 지원권 (수능 기초 재정비 필수)`
+  };
+}
+
+function buildStrategies(gpa, mockKMT, mockEng, jeongsiDiag, topTrack) {
+  const trackText = {
+    humanities: `인문·사회(사탐·국어·영어) 중심 일반선택 및 심화 독서·사회탐구 과목`,
+    stem: `미적분/기하 및 물리학·화학·정보 등 이공계 권장과목`,
+    medical: `화학·생명과학(및 미적분) 등 의약학계열 필수 권장과목`,
+    undecided: `문·이과 공통 기반 과목 + 흥미가 확인된 영역 1~2개 심화 선택`
+  }[appState.careerTrack];
+
+  const list = [];
+
+  if (jeongsiDiag === `도피형 정시 주의`) {
+    list.push({
+      title: `1. ‘내신 회피성 정시 선언’ 즉시 멈추기`,
+      body: `고1 시점에 내신을 놓아버리면 고2~3 내내 학교 수업과 시험에서 멀어져 정시 국·수·영 기본기까지 같이 무너집니다. 최소 주요과목 3등급대 방어를 유지하며 1과목씩 모의고사 등급을 끌어올리세요.`
+    });
+  } else if (jeongsiDiag === `진짜 정시형 (수능 강점)`) {
+    list.push({
+      title: `1. 정시 주력 + 내신 최소 방어선 설정`,
+      body: `모의고사 우위를 극대화하되, 5등급제 내신 평균을 2~3등급 초중반 안쪽에 묶어두세요. 고3 수시 6장 중 논술전형 및 수능 최저형 수시 카드를 활용할 수 있는 안전판이 됩니다.`
+    });
+  } else {
+    list.push({
+      title: `1. 5등급제 내신 1~2등급대 경계선 관리`,
+      body: `5등급제는 2등급(누적 34%) 폭이 넓어 한 과목 실수로 3등급이 되면 타격이 큽니다. 현재 평균(${gpa.toFixed(2)}등급)에서 원점수 90점(A) 이상 과목 수를 늘리는 데 집중하세요.`
+    });
+  }
+
+  list.push({
+    title: `2. 고2 선택과목 & 세특 연결 전략`,
+    body: `2학년 과목 선택 시 희망 계열(${trackText})을 우선 반영하세요. 자신 있는 과목(${appState.subjects.map(function(id){ return SUBJECT_OPTIONS.find(function(x){return x.id===id;}).label.split(' ')[0]; }).join(', ') || '주요 과목'})에서 보고서·탐구 주제 1~2건을 깊이 있게 연결하면 학생부종합 경쟁력이 크게 올라갑니다.`
+  });
+
+  if (mockEng >= 3) {
+    list.push({
+      title: `3. 영어 절대평가 1~2등급 우선 확보`,
+      body: `현재 영어 모의고사가 ${mockEng}등급입니다. 수시 수능 최저학력기준과 정시 감점을 막기 위해 고1 겨울방학 동안 어휘·구문 루틴으로 영어 2등급 이내를 가장 먼저 고정하세요.`
+    });
+  } else {
+    list.push({
+      title: `3. 모의고사 국어·수학 약점 단원 정밀 보완`,
+      body: `영어(${mockEng}등급)가 안정적이므로 국·수·탐 평균(${mockKMT.toFixed(1)}등급)을 한 단계 끌어올릴 기회입니다. 고1 기출 오답을 '개념 부족'과 '시간 초과'로 분리해 주 2회 실전 연습을 유지하세요.`
+    });
+  }
+
+  if (topTrack === 'nonsul') {
+    list.push({
+      title: `4. 논술 기초 사고력 + 수능 최저 대비`,
+      body: `논술전형이 유력한 프로필입니다. 고1 때는 별도 사교육보다 교과서 심화 서술, 수학 증명 과정 직접 쓰기, 시사·비문학 요약 훈련과 수능 최저 등급 확보에 집중하세요.`
+    });
+  } else {
+    list.push({
+      title: `4. 고1 겨울방학 성적표·세특 중간 결산`,
+      body: `1학년 1·2학기 지필·수행 기록과 모의고사 성적 추이를 한 장에 정리해 보세요. 2학년 진입 전 취약 과목 보충 계획을 세우면 수시·정시 양방향 선택권을 지킬 수 있습니다.`
+    });
+  }
+
+  return list;
+}
+
+function buildChecklistItems(jeongsiDiag, topTrack, gpa) {
+  const items = [
+    { id: 'c1', text: `고1 1·2학기 주요 5과목 5등급제 등급 및 원점수(성취도 A~E) 정리하기` },
+    { id: 'c2', text: `최근 모의고사(국·수·영·탐) 오답을 '개념 구멍' vs '시간 부족'으로 분류하기` },
+    { id: 'c3', text: `2학년 고교학점제 선택과목이 희망 계열 대학 권장과목과 일치하는지 확인하기` },
+    { id: 'c4', text: `자신 있는 과목 1~2개에서 심화 독서 또는 탐구 보고서 주제 1건 세특에 연결하기` }
+  ];
+
+  if (jeongsiDiag === `도피형 정시 주의`) {
+    items.push({ id: 'c5', text: `내신 회피 대신 '다음 내신 1과목 등급 상승 + 영단어 매일 암기' 목표 세우기` });
+  } else if (jeongsiDiag === `진짜 정시형 (수능 강점)`) {
+    items.push({ id: 'c5', text: `모의고사 국·수 1~2등급 유지하면서 내신 최저 방어선(주요 과목 3등급 이내) 지키기` });
+  } else {
+    items.push({ id: 'c5', text: `목표 대학군(${gpa <= 2.3 ? '주요 상위권' : '인서울·수도권'})의 수시 수능 최저학력기준 확인하기` });
+  }
+
+  if (topTrack === 'nonsul') {
+    items.push({ id: 'c6', text: `수능 최저 충족 계획과 함께 교과 서술형·논리적 글쓰기 주 1회 연습하기` });
+  } else {
+    items.push({ id: 'c6', text: `고1 겨울방학 동안 수학/국어 취약 단원 기출 1회독 완료하기` });
+  }
+
+  return items;
+}
+
+function renderSpectrumSvg(gpa, legacy9) {
+  const svg = document.getElementById('spectrum-svg');
+  if (!svg) return;
+
+  const tiers = [
+    { label: `1등급`, sub: `~10%`, start: 0, width: 10, fill: getCssToken('--data-3') },
+    { label: `2등급`, sub: `10~34%`, start: 10, width: 24, fill: getCssToken('--data-1') },
+    { label: `3등급`, sub: `34~66%`, start: 34, width: 32, fill: getCssToken('--data-2') },
+    { label: `4등급`, sub: `66~90%`, start: 66, width: 24, fill: getCssToken('--data-4') },
+    { label: `5등급`, sub: `90~100%`, start: 90, width: 10, fill: getCssToken('--data-context') }
+  ];
+
+  const pct = gpa5ToPercentile(gpa);
+  const padL = 16;
+  const padR = 16;
+  const barW = 680 - padL - padR;
+  const barY = 44;
+  const barH = 32;
+  const markerX = padL + (pct / 100) * barW;
+
+  const textInk = getCssToken('--on-surface');
+  const mutedInk = getCssToken('--on-surface-variant');
+  const gold = getCssToken('--primary-container');
+  const white = getCssToken('--surface-container-low');
+
+  let html = '';
+  tiers.forEach(function(t) {
+    const x = padL + (t.start / 100) * barW;
+    const w = (t.width / 100) * barW;
+    const cx = x + w / 2;
+    html += `<rect x="${x.toFixed(1)}" y="${barY}" width="${(w - 1.5).toFixed(1)}" height="${barH}" fill="${t.fill}" rx="2"></rect>`;
+    if (w >= 55) {
+      html += `<text x="${cx.toFixed(1)}" y="${barY + 20}" text-anchor="middle" fill="${white}" font-size="11.5" font-weight="700">${t.label}</text>`;
+    } else {
+      html += `<text x="${cx.toFixed(1)}" y="${barY + 20}" text-anchor="middle" fill="${textInk}" font-size="10.5" font-weight="700">${t.label}</text>`;
+    }
+    html += `<text x="${cx.toFixed(1)}" y="${barY + barH + 17}" text-anchor="middle" fill="${mutedInk}" font-size="10.5">${t.sub}</text>`;
+  });
+
+  // Marker triangle + callout pill
+  const labelText = `현재 ${gpa.toFixed(2)}등급 (구 9등급제 약 ${legacy9.toFixed(1)}등급)`;
+  const pillW = 198;
+  const pillX = Math.max(padL, Math.min(680 - padR - pillW, markerX - pillW / 2));
+
+  html += `<rect x="${pillX.toFixed(1)}" y="4" width="${pillW}" height="24" rx="3" fill="${gold}" stroke="${textInk}" stroke-width="1"></rect>`;
+  html += `<text x="${(pillX + pillW / 2).toFixed(1)}" y="20" text-anchor="middle" fill="${textInk}" font-size="11.5" font-weight="700">${labelText}</text>`;
+  html += `<line x1="${markerX.toFixed(1)}" y1="28" x2="${markerX.toFixed(1)}" y2="${barY + barH + 2}" stroke="${textInk}" stroke-width="2.5"></line>`;
+  html += `<circle cx="${markerX.toFixed(1)}" cy="${barY + barH / 2}" r="5" fill="${white}" stroke="${textInk}" stroke-width="2.5"></circle>`;
+
+  svg.innerHTML = html;
+}
+
+function renderChart(tracks) {
+  const canvas = document.getElementById('trackChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  const labels = tracks.map(function(t) { return t.name; });
+  const values = tracks.map(function(t) { return t.score; });
+  const colors = [
+    getCssToken('--data-1'),
+    getCssToken('--data-2'),
+    getCssToken('--data-3'),
+    getCssToken('--data-4')
+  ];
+
+  if (trackChartInstance) {
+    trackChartInstance.data.labels = labels;
+    trackChartInstance.data.datasets[0].data = values;
+    trackChartInstance.data.datasets[0].backgroundColor = colors;
+    trackChartInstance.update('none');
+    return;
+  }
+
+  trackChartInstance = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '전형 적합도 지수',
+        data: values,
+        backgroundColor: colors,
+        borderRadius: 3,
+        barThickness: 26
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 180 },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) { return ` 적합도 ${ctx.parsed.x}점 / 100점`; }
+          }
+        }
+      },
+      scales: {
+        x: {
+          min: 0,
+          max: 100,
+          grid: { color: getCssToken('--outline-variant') },
+          ticks: {
+            color: getCssToken('--on-surface-variant'),
+            font: { size: 11 }
+          }
+        },
+        y: {
+          grid: { display: false },
+          ticks: {
+            color: getCssToken('--on-surface'),
+            font: { size: 12, weight: '700' }
+          }
+        }
+      }
+    }
+  });
+}
+
+function renderDiagnosis() {
+  const d = computeDiagnosis();
+  latestDiagnosis = d;
+
+  // Top Verdict Strip
+  const heroCard = document.getElementById('verdict-hero-card');
+  if (heroCard) {
+    heroCard.className = 'figure-card verdict-hero';
+    if (d.verdictHeroTone === 'warning') heroCard.classList.add('status-warning');
+    if (d.verdictHeroTone === 'positive') heroCard.classList.add('status-positive');
+  }
+  const vBadge = document.getElementById('verdict-badge');
+  if (vBadge) {
+    vBadge.textContent = d.verdictBadge;
+    vBadge.className = 'status-tag ' + (d.verdictHeroTone === 'warning' ? 'tag-error' : d.verdictHeroTone === 'positive' ? 'tag-positive' : 'tag-gold');
+  }
+  const vHeadline = document.getElementById('verdict-headline');
+  if (vHeadline) vHeadline.textContent = d.verdictHeadline;
+  const vSummary = document.getElementById('verdict-summary');
+  if (vSummary) vSummary.textContent = d.verdictSummary;
+
+  // GPA card
+  const gpaVal = document.getElementById('gpa-metric-value');
+  if (gpaVal) gpaVal.textContent = `${d.gpa.toFixed(2)}등급`;
+  const gpaSub = document.getElementById('gpa-metric-sub');
+  if (gpaSub) gpaSub.textContent = `상위 약 ${Math.round(d.gpaPct)}% · 구 9등급제 ${d.legacy9.toFixed(1)}등급 상당`;
+  const gpaBadge = document.getElementById('gpa-tier-badge');
+  if (gpaBadge) gpaBadge.textContent = d.gpaTierLabel.split(' ')[0];
+
+  // Mock card
+  const mockVal = document.getElementById('mock-metric-value');
+  if (mockVal) mockVal.textContent = `국수탐 ${d.mockKMT.toFixed(1)} · 영 ${d.mockEng}`;
+  const mockSub = document.getElementById('mock-metric-sub');
+  if (mockSub) mockSub.textContent = `${d.jeongsiDiagnosis} (추정 상위 ${Math.round(d.mockPct)}%)`;
+  const jBadge = document.getElementById('jeongsi-type-badge');
+  if (jBadge) {
+    jBadge.textContent = d.jeongsiTag;
+    jBadge.className = 'status-tag tag-' + d.jeongsiTone;
+  }
+
+  // Top Track card
+  const topTrackEl = document.getElementById('top-track-value');
+  if (topTrackEl) topTrackEl.textContent = d.tracks[0].name;
+  const topTierSub = document.getElementById('top-tier-sub');
+  if (topTierSub) {
+    topTierSub.textContent = `적정 목표: ${d.jeongsiDiagnosis === '진짜 정시형 (수능 강점)' ? d.jeongsiTiers.fit : d.susiTiers.fit}`;
+  }
+  const trackBadge = document.getElementById('track-badge');
+  if (trackBadge) trackBadge.textContent = `${d.tracks[0].score}점 (1순위)`;
+
+  // Step 1 diagnosis box
+  const s1Box = document.getElementById('step1-diagnosis-box');
+  if (s1Box) {
+    s1Box.className = 'aside-box' + (d.jeongsiTone === 'error' ? ' is-error' : d.jeongsiTone === 'positive' ? ' is-positive' : d.jeongsiTone === 'warning' ? ' is-warning' : '');
+  }
+  const s1Title = document.getElementById('step1-diag-title');
+  if (s1Title) s1Title.textContent = `STEP 01 점검 결과: ${d.jeongsiDiagnosis}`;
+  const s1Body = document.getElementById('step1-diag-body');
+  if (s1Body) s1Body.textContent = d.jeongsiDetail;
+  const s1Stat = document.getElementById('step1-status');
+  if (s1Stat) {
+    s1Stat.textContent = d.jeongsiTag;
+    s1Stat.className = 'status-tag tag-' + d.jeongsiTone;
+  }
+
+  // Step 2 spectrum & box
+  renderSpectrumSvg(d.gpa, d.legacy9);
+  const s2Title = document.getElementById('step2-diag-title');
+  if (s2Title) s2Title.textContent = `STEP 02 구간 진단: ${d.gpaTierLabel} (${d.gpa.toFixed(2)}등급)`;
+  const s2Body = document.getElementById('step2-diag-body');
+  if (s2Body) s2Body.textContent = d.gpaTierSummary;
+  const s2Stat = document.getElementById('step2-status');
+  if (s2Stat) s2Stat.textContent = `${d.gpa.toFixed(2)}등급 · 상위 ${Math.round(d.gpaPct)}%`;
+
+  // Chart & Rank List
+  renderChart(d.tracks);
+  const rankList = document.getElementById('track-rank-list');
+  if (rankList) {
+    rankList.innerHTML = '';
+    d.tracks.forEach(function(t, idx) {
+      const item = document.createElement('div');
+      item.className = 'rank-item' + (idx === 0 ? ' is-top' : '');
+      item.innerHTML = `
+        <span class="index-num">0${idx + 1}</span>
+        <div>
+          <strong>${t.name}</strong>
+          <div class="field-hint">${t.reason}</div>
+        </div>
+        <span class="rank-score">${t.score}점</span>
+      `;
+      rankList.appendChild(item);
+    });
+  }
+
+  // Target University Tier Table
+  const tbody = document.getElementById('university-tier-tbody');
+  if (tbody) {
+    tbody.innerHTML = `
+      <tr>
+        <td class="num"><span class="status-tag tag-gold">상향 도전</span></td>
+        <td>${d.susiTiers.reach}</td>
+        <td>${d.jeongsiTiers.reach}</td>
+      </tr>
+      <tr>
+        <td class="num"><span class="status-tag tag-positive">적정 목표</span></td>
+        <td>${d.susiTiers.fit}</td>
+        <td>${d.jeongsiTiers.fit}</td>
+      </tr>
+      <tr>
+        <td class="num"><span class="status-tag tag-petrol">안정 지원</span></td>
+        <td>${d.susiTiers.safe}</td>
+        <td>${d.jeongsiTiers.safe}</td>
+      </tr>
+    `;
+  }
+
+  // Counselor Note Box
+  const cBox = document.getElementById('counselor-note-box');
+  if (cBox) {
+    cBox.className = 'aside-box' + (d.jeongsiTone === 'error' ? ' is-warning' : '');
+  }
+  const cTitle = document.getElementById('counselor-note-title');
+  const cBody = document.getElementById('counselor-note-body');
+  if (cTitle && cBody) {
+    if (d.jeongsiDiagnosis === `도피형 정시 주의`) {
+      cTitle.textContent = `양천고 고1 핵심 주의보: ‘도피형 정시’의 함정을 피하세요`;
+      cBody.textContent = `목동·양천고 내신 경쟁 부담으로 1학년 때 정시를 택하는 학생 중 상당수가 모의고사 기본기 없이 내신까지 놓치는 이중고를 겪습니다. 5등급제 2등급대(34%) 진입은 충분히 가능하므로 수시·정시 기초를 함께 지키세요.`;
+    } else if (d.jeongsiDiagnosis === `진짜 정시형 (수능 강점)`) {
+      cTitle.textContent = `양천고 고1 핵심 조언: 정시 강점을 지키되 ‘논술·최저형 수시’까지 확보하세요`;
+      cBody.textContent = `이미 모의고사 경쟁력이 검증되었습니다. 단, 고3 정시는 변수(재수생·컨디션)가 크므로 5등급제 3등급 초반 이내 내신과 서술형 감각을 유지해 논술전형과 수능최저형 수시 6장을 보험으로 챙기세요.`;
+    } else {
+      cTitle.textContent = `양천고 고1 핵심 조언: 5등급제 내 ‘원점수 A + 세특 + 수능최저’ 3박자`;
+      cBody.textContent = `5등급제에서는 1등급(10%)과 2등급(34%) 내 변별이 중요해집니다. 내신 등급 유지와 함께 자신 있는 과목의 세특 심화 활동, 그리고 모의고사 2등급 이내 수능 최저 확보가 목표 대학군을 한 단계 끌어올립니다.`;
+    }
+  }
+
+  // Step 4 Strategies & Checklist
+  const stratGrid = document.getElementById('strategy-cards');
+  if (stratGrid) {
+    stratGrid.innerHTML = '';
+    d.strategies.forEach(function(st) {
+      const card = document.createElement('div');
+      card.className = 'strategy-item';
+      card.innerHTML = `<h3>${st.title}</h3><p>${st.body}</p>`;
+      stratGrid.appendChild(card);
+    });
+  }
+
+  renderChecklist(d.checklistItems);
+}
+
+function renderChecklist(items) {
+  const box = document.getElementById('checklist-items');
+  if (!box) return;
+  box.innerHTML = '';
+
+  let doneCount = 0;
+  items.forEach(function(item) {
+    const checked = Boolean(appState.checklist[item.id]);
+    if (checked) doneCount++;
+
+    const label = document.createElement('label');
+    label.className = 'check-row' + (checked ? ' is-done' : '');
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = checked;
+    cb.onchange = function() { toggleChecklistItem(item.id, cb.checked); };
+
+    const span = document.createElement('span');
+    span.textContent = item.text;
+
+    label.appendChild(cb);
+    label.appendChild(span);
+    box.appendChild(label);
+  });
+
+  const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+  const pLabel = document.getElementById('checklist-progress-label');
+  if (pLabel) pLabel.textContent = `${doneCount} / ${items.length} 완료 (${pct}%)`;
+  const pBar = document.getElementById('checklist-progress-bar');
+  if (pBar) pBar.style.width = `${pct}%`;
+}
+
+// Persist state via notebookAppApi
+async function saveAppState() {
+  const status = document.getElementById('save-status');
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState(cloneState(appState));
+      if (status) status.textContent = `자동 저장됨`;
+    } catch (e) {
+      if (status) status.textContent = ``;
+    }
+  }
+}
+
+function updateAndSave() {
+  syncFormInputs();
+  renderDiagnosis();
+  saveAppState();
+}
+
+// Hoisted Event Handlers (for inline onclick / onchange / oninput)
+function applyPreset(presetKey) {
+  if (!PRESETS[presetKey]) return;
+  const preservedChecklist = cloneState(appState.checklist || {});
+  appState = cloneState(PRESETS[presetKey]);
+  appState.checklist = preservedChecklist;
+  updateAndSave();
+}
+
+function setIntent(val) {
+  appState.presetId = 'custom';
+  appState.intent = val;
+  updateAndSave();
+}
+
+function updateMockScore(subj, val) {
+  appState.presetId = 'custom';
+  const num = parseInt(val, 10);
+  if (!isNaN(num)) appState.mock[subj] = Math.max(1, Math.min(9, num));
+  updateAndSave();
+}
+
+function setQuestion(qId, val) {
+  appState.presetId = 'custom';
+  appState.questions[qId] = val;
+  updateAndSave();
+}
+
+function updateGpaSubject(subj, val) {
+  appState.presetId = 'custom';
+  const num = parseInt(val, 10);
+  if (!isNaN(num)) appState.gpaSubjects[subj] = Math.max(1, Math.min(5, num));
+  const vals = Object.values(appState.gpaSubjects);
+  const avg = vals.reduce(function(a, b) { return a + b; }, 0) / vals.length;
+  appState.gpaAvg = Math.round(avg * 20) / 20;
+  updateAndSave();
+}
+
+function syncGpaFromSlider(val) {
+  appState.presetId = 'custom';
+  const parsed = parseFloat(val);
+  if (isNaN(parsed)) return;
+  appState.gpaAvg = Math.max(1.0, Math.min(5.0, parsed));
+  const numInput = document.getElementById('gpa-number');
+  if (numInput) numInput.value = appState.gpaAvg.toFixed(2);
+  renderDiagnosis();
+  saveAppState();
+}
+
+function syncGpaFromNumber(val) {
+  appState.presetId = 'custom';
+  const parsed = parseFloat(val);
+  if (isNaN(parsed)) return;
+  appState.gpaAvg = Math.max(1.0, Math.min(5.0, parsed));
+  const slider = document.getElementById('gpa-slider');
+  if (slider) slider.value = appState.gpaAvg.toFixed(2);
+  renderDiagnosis();
+  saveAppState();
+}
+
+function setRawLevel(val) {
+  appState.presetId = 'custom';
+  appState.rawLevel = val;
+  updateAndSave();
+}
+
+function setCareerTrack(val) {
+  appState.presetId = 'custom';
+  appState.careerTrack = val;
+  updateAndSave();
+}
+
+function toggleSubject(id) {
+  appState.presetId = 'custom';
+  const idx = appState.subjects.indexOf(id);
+  if (idx === -1) appState.subjects.push(id);
+  else appState.subjects.splice(idx, 1);
+  updateAndSave();
+}
+
+function toggleStrength(id) {
+  appState.presetId = 'custom';
+  const idx = appState.strengths.indexOf(id);
+  if (idx === -1) appState.strengths.push(id);
+  else appState.strengths.splice(idx, 1);
+  updateAndSave();
+}
+
+function toggleChecklistItem(id, checked) {
+  appState.checklist[id] = checked;
+  renderDiagnosis();
+  saveAppState();
+}
+
+function focusStep(stepNum) {
+  const btns = document.querySelectorAll('.step-nav-btn');
+  btns.forEach(function(b, idx) {
+    b.classList.toggle('is-current', idx === stepNum - 1);
+  });
+  const target = document.getElementById('step-' + stepNum);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function handleReset(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `한 번 더 클릭 시 초기화`;
+    btn.classList.add('btn-danger-arm');
+    setTimeout(function() {
+      if (btn.dataset.armed === 'true') {
+        btn.dataset.armed = 'false';
+        btn.textContent = `입력 초기화`;
+        btn.classList.remove('btn-danger-arm');
+      }
+    }, 4000);
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `입력 초기화`;
+  btn.classList.remove('btn-danger-arm');
+  appState = cloneState(PRESETS.balanced);
+  updateAndSave();
+  const status = document.getElementById('save-status');
+  if (status) status.textContent = `기본 예시로 초기화되었습니다`;
+}
+
+function exportReport() {
+  const d = latestDiagnosis || computeDiagnosis();
+  const lines = [
+    `[양천고 고1 4단계 진학 방향 진단 리포트]`,
+    `==========================================`,
+    `1. 종합 판정: ${d.verdictHeadline}`,
+    `   요약: ${d.verdictSummary}`,
+    ``,
+    `2. STEP 01 — 정시 성향 및 모의고사 점검`,
+    `   - 판정: ${d.jeongsiDiagnosis}`,
+    `   - 모의고사: 국어 ${appState.mock.kor} / 수학 ${appState.mock.math} / 영어 ${appState.mock.eng} / 탐구 ${appState.mock.tam} (국수탐 평균 ${d.mockKMT.toFixed(2)}등급)`,
+    `   - 설명: ${d.jeongsiDetail}`,
+    ``,
+    `3. STEP 02 — 내신 5등급제 구간`,
+    `   - 평균 등급: ${d.gpa.toFixed(2)}등급 (추정 상위 ${Math.round(d.gpaPct)}%, 구 9등급제 약 ${d.legacy9.toFixed(1)}등급)`,
+    `   - 구간: ${d.gpaTierLabel}`,
+    `   - 설명: ${d.gpaTierSummary}`,
+    ``,
+    `4. STEP 03 — 4대 전형 적합도 추천 순위`,
+    ...d.tracks.map(function(t, i) { return `   ${i + 1}순위. ${t.name} (${t.score}점) — ${t.reason}`; }),
+    ``,
+    `5. 목표 대학군 로드맵`,
+    `   - [수시] 상향: ${d.susiTiers.reach} | 적정: ${d.susiTiers.fit} | 안정: ${d.susiTiers.safe}`,
+    `   - [정시] 상향: ${d.jeongsiTiers.reach} | 적정: ${d.jeongsiTiers.fit} | 안정: ${d.jeongsiTiers.safe}`,
+    ``,
+    `6. STEP 04 — 고1 핵심 점검 전략`,
+    ...d.strategies.map(function(s) { return `   - ${s.title}: ${s.body}`; })
+  ];
+
+  const content = lines.join('\n');
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: 'text/plain',
+      encoding: 'UTF-8',
+      filename: '양천고_고1_진학방향_진단리포트.txt'
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+  populateSelects();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object' && saved.mock && saved.gpaSubjects) {
+        appState = Object.assign(cloneState(PRESETS.balanced), saved);
+      }
+    } catch (e) {
+      // fallback to default state
+    }
+  }
+
+  syncFormInputs();
+  renderDiagnosis();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+</script>
+</body>
+</html>
